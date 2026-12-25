@@ -7,8 +7,7 @@ const { Pool } = pg;
 
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  // Jika pakai hosting cloud (Neon, Supabase, Railway), tambahkan:
-  // ssl: { rejectUnauthorized: false }
+  ssl: { rejectUnauthorized: false }
 });
 
 pool.on("error", (err) => {
