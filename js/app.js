@@ -2,7 +2,7 @@ import { Perangkat } from "./models.js";
 import { greedyKnapsack, dpKnapsack } from "./algorithms.js";
 import { rupiah } from "./utils.js";
 
-const API_BASE = "https://wattwise-api-production.up.railway.app/api";
+const API_BASE = "https://wattwise-production-01c1e329.up.railway.app/api";
 
 // =========================================================
 // FORMAT & PARSE ANGKA RUPIAH
