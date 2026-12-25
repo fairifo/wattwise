@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WattWise — Smart Energy Optimizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark">
+
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- ========== LOGIN PAGE ========== -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card glass">
+      <div class="login-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <span>WattWise</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabMasuk" onclick="switchAuth('masuk')">Masuk</button>
+        <button type="button" class="auth-tab" id="tabDaftar" onclick="switchAuth('daftar')">Daftar</button>
+      </div>
+
+      <form id="formLogin" class="auth-form">
+        <h2>Masuk ke Akun Anda</h2>
+        <p class="login-sub">Kelola energi rumah dengan cerdas.</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="anda@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Kata Sandi</label>
+          <input type="password" id="loginSandi" class="form-control" placeholder="••••••••" required minlength="6" />
+        </div>
+        <button type="submit" class="btn-primary w-100 mt-3" style="padding:0.9rem;font-size:1rem;" id="btnLoginSubmit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Masuk
+        </button>
+      </form>
+
+      <form id="formDaftar" class="auth-form" style="display:none;">
+        <h2>Buat Akun Baru</h2>
+        <p class="login-sub">Daftar gratis, mulai hemat energi.</p>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="daftarNama" class="form-control" placeholder="Contoh: Andi Saputra" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="daftarEmail" class="form-control" placeholder="anda@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Kata Sandi</label>
+          <input type="password" id="daftarSandi" class="form-control" placeholder="Minimal 6 karakter" required minlength="6" />
+        </div>
+        <div class="form-group">
+          <label>Konfirmasi Kata Sandi</label>
+          <input type="password" id="daftarSandi2" class="form-control" placeholder="Ulangi kata sandi" required minlength="6" />
+        </div>
+        <button type="submit" class="btn-primary w-100 mt-3" style="padding:0.9rem;font-size:1rem;" id="btnDaftarSubmit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          Daftar Sekarang
+        </button>
+      </form>
+
+      <p class="login-hint" id="loginHint">Belum punya akun? Klik tab <strong>Daftar</strong> di atas.</p>
+    </div>
+  </div>
+
+  <!-- ========== APLIKASI UTAMA ========== -->
+  <div id="appShell" style="display:none;">
+
+    <nav class="top-navbar glass">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <span>WattWise</span>
+      </div>
+
+      <div class="nav-menu">
+        <a href="#" class="active" id="navDashboard" onclick="switchTab('dashboard')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="#" id="navHistory" onclick="switchTab('history')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Riwayat & Kategori
+        </a>
+        <a href="#" id="navGraph" onclick="switchTab('graph')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Jalur Listrik
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn-icon" onclick="openThemeModal()" title="Kustomisasi Warna">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+        </button>
+        <button id="themeToggle" class="btn-icon" title="Mode Gelap/Terang">
+          <svg id="iconMoon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="iconSun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <div class="user-profile" onclick="openProfileModal()">
+          <div class="user-avatar" id="userAvatar">AS</div>
+        </div>
+        <button class="btn-icon btn-logout" onclick="logout()" title="Keluar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div>
+          <h1 id="greetingText">Dashboard</h1>
+          <p>Selamat datang kembali, pantau energi Anda hari ini.</p>
+        </div>
+        <div class="header-actions">
+          <div class="date-badge" id="currentDate">—</div>
+        </div>
+      </header>
+
+      <div id="budgetAlert" class="alert-banner glass" style="display: none;">
+        <div class="alert-content">
+          <strong id="alertTitle">Peringatan Anggaran</strong>
+          <p id="alertMessage">—</p>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="viewDashboard" class="view-container">
+        <div class="metrics-grid">
+          <div class="card glass metric-card">
+            <div class="metric-header"><span class="metric-title">Total Estimasi</span></div>
+            <span class="metric-value" id="metricTotalBiaya">Rp 0</span>
+            <span class="metric-sub">Tanpa optimasi</span>
+          </div>
+          <div class="card glass metric-card">
+            <div class="metric-header"><span class="metric-title">Potensi Hemat</span></div>
+            <span class="metric-value text-green" id="metricHemat">Rp 0</span>
+            <span class="metric-sub">Dengan WattWise</span>
+          </div>
+          <div class="card glass metric-card">
+            <div class="metric-header"><span class="metric-title">Sisa Anggaran</span></div>
+            <span class="metric-value" id="metricSisa">Rp 0</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="budgetProgress" style="width: 0%"></div></div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card glass">
+            <div class="card-header"><div><h2>Distribusi Biaya per Kategori</h2><p class="card-sub">Proporsi tagihan bulanan Anda</p></div></div>
+            <div id="chartKategori" class="chart-box"></div>
+          </div>
+          <div class="card glass">
+            <div class="card-header"><div><h2>Top 5 Perangkat Boros</h2><p class="card-sub">Berdasarkan biaya bulanan</p></div></div>
+            <div id="chartTopPerangkat" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="col-main">
+            <div class="card glass flex-fill">
+              <div class="card-header">
+                <div><h2>Perangkat Terdaftar</h2><p class="card-sub" id="jumlahPerangkat">0 perangkat aktif</p></div>
+                <button class="btn-primary" onclick="openModal()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Tambah
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="modern-table">
+                  <thead><tr><th>Nama Perangkat</th><th>Daya</th><th>Durasi</th><th>Prioritas</th><th>Biaya/Bln</th><th></th></tr></thead>
+                  <tbody id="tabelPerangkatBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-side">
+            <div class="card glass">
+              <div class="card-header"><h2>Pengaturan Anggaran</h2></div>
+              <div class="form-group">
+                <label>Batas Bulanan</label>
+                <div class="input-with-prefix"><span>Rp</span><input type="text" id="inputAnggaran" value="400.000" inputmode="numeric" /></div>
+              </div>
+              <input type="range" id="sliderAnggaran" min="100000" max="1500000" step="50000" value="400000" class="budget-slider" />
+              <div class="form-group mt-3">
+                <label>Daya Listrik Terpasang</label>
+                <select id="inDayaListrik" class="form-control">
+                  <option value="450">450 VA — Subsidi (Rp 415/kWh)</option>
+                  <option value="900">900 VA — Subsidi (Rp 605/kWh)</option>
+                  <option value="1300">1.300 VA — Rumah Tangga (Rp 1.444,7/kWh)</option>
+                  <option value="2200" selected>2.200 VA — Rumah Tangga (Rp 1.444,7/kWh)</option>
+                  <option value="3500">3.500 VA — Rumah Tangga (Rp 1.699,53/kWh)</option>
+                  <option value="4400">4.400 VA — Rumah Tangga (Rp 1.699,53/kWh)</option>
+                  <option value="5500">5.500 VA — Bisnis (Rp 1.699,53/kWh)</option>
+                  <option value="6600">6.600 VA — Bisnis (Rp 1.699,53/kWh)</option>
+                </select>
+              </div>
+              <button class="btn-primary w-100 mt-3" id="btnOptimasi" style="padding: 1rem; font-size: 1rem;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Jalankan Optimasi
+              </button>
+              <button class="btn-outline w-100 mt-2" id="btnSimulasi" style="padding: 0.8rem; font-size: 0.95rem;">Bandingkan Skenario</button>
+            </div>
+
+            <div class="card glass result-card mt-2" id="cardHasil" style="display:none;">
+              <div class="card-header"><h2>Hasil Rekomendasi</h2></div>
+              <div class="chart-container">
+                <div class="bar-row"><span class="bar-label">Awal</span><div class="bar-track"><div class="bar-fill before" id="barBefore"></div><span class="bar-value" id="valBefore"></span></div></div>
+                <div class="bar-row"><span class="bar-label">Akhir</span><div class="bar-track"><div class="bar-fill after" id="barAfter"></div><span class="bar-value" id="valAfter"></span></div></div>
+              </div>
+              <ul class="recommendation-list" id="listRekomendasi"></ul>
+              <div class="insight-box" id="textInsight">—</div>
+              <div class="result-actions">
+                <button class="btn-outline" id="btnExportPDF">Unduh Laporan</button>
+                <button class="btn-link" onclick="toggleTechnicalDetails()">Lihat detail sistem</button>
+              </div>
+              <div id="technicalDetails" class="technical-details" style="display: none;">
+                <table class="modern-table small-text"><tbody id="tabelTeknisBody"></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIWAYAT -->
+      <div id="viewHistory" class="view-container" style="display: none;">
+        <div class="charts-grid">
+          <div class="card glass">
+            <div class="card-header"><div><h2>Riwayat Penghematan</h2><p class="card-sub">10 optimasi terakhir</p></div></div>
+            <div id="chartRiwayat" class="chart-box"></div>
+          </div>
+          <div class="card glass">
+            <div class="card-header"><div><h2>Komposisi Kategori</h2><p class="card-sub">Jumlah perangkat per ruangan</p></div></div>
+            <div id="chartKategoriRiwayat" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="col-main">
+            <div class="card glass flex-fill">
+              <div class="card-header"><h2>Kategori Perangkat</h2></div>
+              <div id="treeContainer" class="tree-container"></div>
+            </div>
+          </div>
+          <div class="col-side">
+            <div class="card glass">
+              <div class="card-header"><h2>Riwayat Simulasi</h2></div>
+              <div id="historyList" class="history-list"></div>
+              <button class="btn-outline w-100 mt-2" onclick="hapusRiwayat()" style="color:var(--danger); border-color:var(--danger);">Hapus Riwayat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JALUR LISTRIK -->
+      <div id="viewGraph" class="view-container" style="display: none;">
+        <div class="content-grid">
+          <div class="col-main">
+            <div class="card glass flex-fill">
+              <div class="card-header">
+                <div><h2>Jalur Kebocoran</h2><p class="card-sub">Visualisasi jalur listrik dan potensi pemborosan</p></div>
+                <button class="btn-primary" onclick="mulaiPemindaianPeta()">Pindai Jalur</button>
+              </div>
+              <div class="graph-container" id="graphContainer"></div>
+            </div>
+          </div>
+          <div class="col-side">
+            <div class="card glass">
+              <div class="card-header"><h2>Status Pemindaian</h2></div>
+              <div class="insight-box" style="margin-top:0;"><div><strong>Total Kebocoran</strong><p id="textTotalLeak">Belum dipindai.</p></div></div>
+              <div class="insight-box mt-2"><div><strong>Rekomendasi</strong><p id="textMST">—</p></div></div>
+              <button class="btn-primary w-100 mt-3" id="btnFixLeak" disabled onclick="terapkanPemutusanPeta()" style="padding: 1rem; font-size: 1rem;">Putus Aliran</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">WattWise &copy; 2025. All rights reserved.</footer>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modalTambah" style="display: none;">
+    <div class="modal-content glass">
+      <div class="modal-header"><h2>Tambah Perangkat</h2><button class="close-btn" onclick="closeModal()">✕</button></div>
+      <form id="formTambah">
+        <div class="form-group"><label>Nama Perangkat</label><input type="text" id="inNama" class="form-control" required /></div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <input type="text" id="inKategori" class="form-control" list="kategoriList" placeholder="Pilih atau ketik kategori baru..." required />
+          <datalist id="kategoriList">
+            <option value="Kamar"></option>
+            <option value="Dapur"></option>
+            <option value="Ruang Tamu"></option>
+            <option value="Kamar Mandi"></option>
+            <option value="Garasi"></option>
+            <option value="Lainnya"></option>
+          </datalist>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>Daya (W)</label><input type="number" id="inWatt" class="form-control" required /></div>
+          <div class="form-group"><label>Durasi (Jam)</label><input type="number" step="0.1" id="inJam" class="form-control" required /></div>
+        </div>
+        <div class="form-group"><label>Prioritas</label>
+          <select id="inPrioritas" class="form-control"><option value="5">Sangat Penting</option><option value="4">Penting</option><option value="3" selected>Normal</option><option value="2">Kurang</option><option value="1">Bisa Dimatikan</option></select>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn-outline" onclick="closeModal()">Batal</button><button type="submit" class="btn-primary">Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalSimulasi" style="display: none;">
+    <div class="modal-content glass" style="max-width: 800px;">
+      <div class="modal-header"><h2>Simulasi Skenario</h2><button class="close-btn" onclick="closeSimulasi()">✕</button></div>
+      <div class="scenario-grid" id="scenarioGrid"></div>
+      <div class="insight-box mt-3"><div><strong>Rekomendasi</strong><p id="textRekomendasiSkenario">—</p></div></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalProfil" style="display: none;">
+    <div class="modal-content glass">
+      <div class="modal-header"><h2>Profil Pengguna</h2><button class="close-btn" onclick="closeProfileModal()">✕</button></div>
+      <form id="formProfil">
+        <div class="form-group"><label>Nama</label><input type="text" id="inProfilNama" class="form-control" required /></div>
+        <div class="form-group"><label>Target Hemat (Rp)</label><input type="number" id="inProfilTarget" class="form-control" inputmode="numeric" /></div>
+        <div class="form-group"><label>Nama Rumah</label><input type="text" id="inProfilRumah" class="form-control" /></div>
+        <div class="modal-actions"><button type="button" class="btn-outline" onclick="closeProfileModal()">Batal</button><button type="submit" class="btn-primary">Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalTema" style="display: none;">
+    <div class="modal-content glass" style="max-width: 400px; text-align: center;">
+      <div class="modal-header"><h2>Kustomisasi Warna</h2><button class="close-btn" onclick="closeThemeModal()">✕</button></div>
+      <div class="color-picker-grid">
+        <div class="color-option" style="background: #2563EB;" onclick="setAccentColor('#2563EB', '#1D4ED8')"></div>
+        <div class="color-option" style="background: #10B981;" onclick="setAccentColor('#10B981', '#059669')"></div>
+        <div class="color-option" style="background: #8B5CF6;" onclick="setAccentColor('#8B5CF6', '#7C3AED')"></div>
+        <div class="color-option" style="background: #F59E0B;" onclick="setAccentColor('#F59E0B', '#D97706')"></div>
+        <div class="color-option" style="background: #EF4444;" onclick="setAccentColor('#EF4444', '#DC2626')"></div>
+        <div class="color-option" style="background: #0F172A;" onclick="setAccentColor('#0F172A', '#1E293B')"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="printReport">
+    <div class="report-header"><div><h1>WattWise — Laporan Optimasi Energi</h1></div><div><strong>Tanggal:</strong> <span id="reportDate">—</span></div></div>
+    <div class="report-summary" id="reportSummary"></div>
+    <table class="report-table" id="reportTable">
+      <thead><tr><th>Perangkat</th><th>Daya</th><th>Durasi</th><th>Prioritas</th><th>Status</th><th>Biaya/Bln</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="reportInsight" style="margin-top:1rem;font-size:.85rem;"></p>
+  </div>
+
+  <div class="toast" id="toast"><span id="toastMsg">Berhasil</span></div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/denah.js"></script>
+</body>
+</html>
